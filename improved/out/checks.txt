@@ -1,0 +1,18 @@
+PASS	claude_ai_2026_02: shares of the facet sum to 100 (none and not_classified included)	ours 100.000000	expected 100
+PASS	claude_ai_2026_02: shares from counts equal the published pct (largest gap)	ours 4.44e-16	expected < 1e-6
+PASS	claude_ai_2025_11: shares of the facet sum to 100 (none and not_classified included)	ours 100.000000	expected 100
+PASS	claude_ai_2025_11: shares from counts equal the published pct (largest gap)	ours 4.44e-16	expected < 1e-6
+PASS	api_2026_02: shares of the facet sum to 100 (none and not_classified included)	ours 100.000000	expected 100
+PASS	api_2026_02: shares from counts equal the published pct (largest gap)	ours 1.11e-16	expected < 1e-6
+MATCH	rule primary	main	claude_ai_2026_02	ours 19.441	printed 19	within 4%: True	rounds to printed: True	chapter 1 summary and Figure 1.1: 'the top 10 tasks made up 19% of all traffic in February'
+MATCH	rule primary	main	claude_ai_2025_11	ours 24.247	printed 24	within 4%: True	rounds to printed: True	same sentence: 'down from 24% in November'
+MATCH	rule primary	side	api_2026_02	ours 32.573	printed 33	within 4%: True	rounds to printed: True	conclusion: 'the top 10 O*NET tasks now accounting for 33% of traffic'
+MATCH	rule primary	direction	February below November	19.441 < 24.247: True
+MISS	rule A	diagnostic (main)	claude_ai_2026_02	ours 23.967	printed 19	within 4%: False	rounds to printed: False	chapter 1 summary and Figure 1.1: 'the top 10 tasks made up 19% of all traffic in February'
+MISS	rule A	diagnostic (main)	claude_ai_2025_11	ours 28.024	printed 24	within 4%: False	rounds to printed: False	same sentence: 'down from 24% in November'
+MISS	rule A	diagnostic (side)	api_2026_02	ours 40.047	printed 33	within 4%: False	rounds to printed: False	conclusion: 'the top 10 O*NET tasks now accounting for 33% of traffic'
+MATCH	rule A	direction	February below November	23.967 < 28.024: True
+MISS	rule B	diagnostic (main)	claude_ai_2026_02	ours 20.911	printed 19	within 4%: False	rounds to printed: False	chapter 1 summary and Figure 1.1: 'the top 10 tasks made up 19% of all traffic in February'
+MISS	rule B	diagnostic (main)	claude_ai_2025_11	ours 25.929	printed 24	within 4%: False	rounds to printed: False	same sentence: 'down from 24% in November'
+MISS	rule B	diagnostic (side)	api_2026_02	ours 36.077	printed 33	within 4%: False	rounds to printed: False	conclusion: 'the top 10 O*NET tasks now accounting for 33% of traffic'
+MATCH	rule B	direction	February below November	20.911 < 25.929: True

@@ -1,0 +1,9 @@
+claude_ai_2026_02: levels of facet onet_task at global: [0]; variables: ['onet_task_count', 'onet_task_pct']
+claude_ai_2026_02: 3258 task statements; sum of onet_task_pct over all rows = 100.000000; sum of counts = 1000000; special rows (pct, count) = {'none': (4.2922, 42922.0), 'not_classified': (2.7363999999999997, 27364.0)}
+claude_ai_2026_02: share of the single most common task = 4.159
+claude_ai_2025_11: levels of facet onet_task at global: [0]; variables: ['onet_task_count', 'onet_task_pct']
+claude_ai_2025_11: 3168 task statements; sum of onet_task_pct over all rows = 100.000000; sum of counts = 999875; special rows (pct, count) = {'none': (3.712364045505688, 37119.0), 'not_classified': (2.7732466558319793, 27729.0)}
+claude_ai_2025_11: share of the single most common task = 5.975
+api_2026_02: levels of facet onet_task at global: [0]; variables: ['onet_task_count', 'onet_task_pct']
+api_2026_02: 2297 task statements; sum of onet_task_pct over all rows = 100.000000; sum of counts = 1000000; special rows (pct, count) = {'none': (3.6961, 36961.0), 'not_classified': (6.0163, 60163.0)}
+api_2026_02: share of the single most common task = 8.656

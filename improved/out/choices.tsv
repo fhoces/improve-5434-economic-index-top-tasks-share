@@ -1,0 +1,8 @@
+switch	value	alternatives	place_in_report	reason
+facet	onet_task	none	Figure 1.1 caption: 'ten most prevalent O*NET tasks'	the only facet whose shares are shares of conversations by O*NET task
+variable	onet_task_pct	onet_task_count rebuilt into shares (a check)	Figure 1.1 caption: 'Share of conversations'	documented as 'Percentage of geographic total using this task'
+geography	global	none	chapter 1: 'all traffic'	country and state rows are subsets
+special_rows	primary	A (ranked as tasks), B (dropped from base too)	not stated; caption: 'Share of conversations assigned to the ten most prevalent O*NET tasks'	none and not_classified are not O*NET tasks; the share is of all conversations
+k	10	none	chapter 1: 'the top 10 tasks'	printed
+level	0	other levels if any (none found)	not stated	the onet_task facet is published at one level
+task_identity	cluster_name as published	none	not stated	each task statement is one task

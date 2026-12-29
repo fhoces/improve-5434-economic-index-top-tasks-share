@@ -1,0 +1,6 @@
+PASS	claude_ai_2026_02: shares of the facet sum to 100 (none and not_classified included)	ours 100.000000	expected 100
+PASS	claude_ai_2026_02: shares from counts equal the published pct (largest gap)	ours 4.44e-16	expected < 1e-6
+PASS	claude_ai_2025_11: shares of the facet sum to 100 (none and not_classified included)	ours 100.000000	expected 100
+PASS	claude_ai_2025_11: shares from counts equal the published pct (largest gap)	ours 4.44e-16	expected < 1e-6
+PASS	api_2026_02: shares of the facet sum to 100 (none and not_classified included)	ours 100.000000	expected 100
+PASS	api_2026_02: shares from counts equal the published pct (largest gap)	ours 1.11e-16	expected < 1e-6

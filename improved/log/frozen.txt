@@ -1,0 +1,65 @@
+Frozen note, study 5434, "Anthropic Economic Index report: Learning curves" (Massenkoff, Lyubich, McCrory, Appel and Heller, Anthropic, 24 March 2026)
+Clock (from `date`, pasted as printed): Tue Dec 29 04:35:59 PST 2026
+
+MAIN NUMBER (scored output, a secondary result of the report; the headline on user tenure rests on records that are not posted)
+- "the top 10 tasks made up 19% of all traffic in February, down from 24% in November" (report, chapter 1 summary, "What has changed since
+  our last report"); again "the top 10 most common O*NET tasks went from 24% of conversations to just 19% (Figure 1.1)". Figure 1.1 caption:
+  "Share of conversations assigned to the ten most prevalent O*NET tasks, by platform and report version."
+- Targets: 19 (Claude.ai, sample 5 to 12 February 2026) and 24 (Claude.ai, sample 13 to 20 November 2025). Both are the scored output.
+
+MATCH RULE (in the brief's words): within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band
+would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together.
+Applied: 19 and 24 are two-digit numbers, so each needs (a) |ours/printed - 1| <= 0.04, i.e. 18.24 to 19.76 and 23.04 to 24.96, and
+(b) round(ours) == 19 and == 24 respectively, i.e. 18.5 <= ours < 19.5 and 23.5 <= ours < 24.5. Both hold together: in effect
+18.5 to 19.5 and 23.5 to 24.5. Direction: February below November. Each number is judged on its own; both must match for a match.
+
+INPUTS (the authors' processed data, on the project's disk; posted by the authors on Hugging Face, dataset Anthropic/EconomicIndex)
+- February 2026: release_2026_03_24/data/aei_raw_claude_ai_2026-02-05_to_2026-02-12.csv (103287181 bytes)
+- November 2025: release_2026_01_15/data/intermediate/aei_raw_claude_ai_2025-11-13_to_2025-11-20.csv (94086309 bytes)
+- Side diagnostic only: release_2026_03_24/data/aei_raw_1p_api_2026-02-05_to_2026-02-12.csv (API, February 2026)
+- Each release's data_documentation.md. sha256 of each file goes in inputs/SOURCES.tsv.
+- Note: the November file is "Claude AI (Free and Pro)", the February file "Claude AI (Free, Pro, and Max)", as the files label themselves.
+  The report compares them as they are; we do the same.
+
+CHOICES THE REPORT LEAVES OPEN (primary option first, with reason; alternatives run only as diagnostics after the primary result)
+1. File and facet: the Claude.ai raw file of each release; facet "onet_task" (the documentation: "O*NET occupational tasks"); variable
+   "onet_task_pct" ("Percentage of geographic total using this task"). Rows of intersection facets (onet_task::...) are not used.
+   Reason: the caption speaks of conversations assigned to O*NET tasks; onet_task_pct is the only share of conversations by task.
+   Check: onet_task_count / sum of onet_task_count must give the same shares (a check, not an alternative).
+2. Geography: geography == "global" (geo_id GLOBAL) only. Reason: the report speaks of all traffic; country and state rows are subsets.
+3. "Tasks" are O*NET task statements: the cluster_name values of facet onet_task. Each distinct cluster_name is one task. No merging of
+   statements that differ in case or spacing in the primary run.
+4. "none" and "not_classified" (documentation: none = "absence of the attribute (e.g. ... no task selected)"; not_classified = "filtered for
+   privacy protection or could not be classified"): PRIMARY = excluded from the ranking only, kept in the base. Reason: the caption is a
+   share "of conversations" (all conversations sampled) "assigned to the ten most prevalent O*NET tasks"; neither row is an O*NET task, and
+   onet_task_pct is already relative to the geographic total. Alternatives (diagnostics only): (A) kept in the ranking and in the base
+   (rank all rows of the facet as they are); (B) dropped from both the ranking and the base (shares renormalised over classified
+   O*NET tasks only).
+5. Ranking: by onet_task_pct (equivalently onet_task_count), descending; the ten largest summed. Ties at rank 10: report them; the sum does
+   not depend on which tied row is taken when the values are equal.
+6. Level column: the onet_task facet rows are expected at a single level (0); if more than one level exists, level 0 is the primary and the
+   others are a diagnostic.
+7. Rounding: the sum is printed to three decimals and judged by the rule above; no other rounding.
+
+TESTS THAT MUST FAIL (planted errors, on made-up files only, in test/)
+- a wrong filter: country rows kept with the global rows (sum of all geographies) -> the test must fail;
+- a wrong aggregation: "none" or "not_classified" ranked as a task under the primary rule -> must fail;
+- a wrong variable: an intersection facet's pct (sums to 100 within each task) taken in place of onet_task_pct -> must fail.
+Plus: the shares of the global onet_task facet must sum to 100 (within 0.01) including none and not_classified; count-based shares must equal
+the pct-based shares (within 1e-9 relative).
+
+WHAT I HAD ALREADY SEEN OF THE RESULT (before any run of ours)
+- The study's wiki page (triage part), which I was told to read, prints the triage agent's own sums from these files: 19.441 (February,
+  none and not_classified left out of the ranking), 24.247 (November, same rule), 23.967 (February with those rows kept), and 32.573 for the
+  first-party API in February. So I knew, before freezing, that the primary rule above gives about 19.4 and 24.2 in the triage's hands and that
+  alternative A gives about 24.0 for February. The primary choice rests on the caption's wording given under choice 4; it would be the same
+  without that knowledge, but a reader should know the knowledge existed.
+- The launch message says the Improvement lead saw one raw sum of the file while checking the layout; that number was not given to me.
+- I have not seen the value of alternative B nor any of our own numbers.
+
+SIDE NUMBERS (diagnostics; they do not carry the level)
+- First-party API, February 2026, top ten O*NET task share: "the top 10 O*NET tasks now accounting for 33% of traffic, up from 28%"
+  (report, conclusion). Only the 33 can be computed from the files on the disk (the August 2025 file is not on the disk and is not fetched).
+  Same rules as the primary. Reported as a side number, match or miss under the same rule.
+
+LEVEL: the posted files are the authors' processed data. Both 19 and 24 match: level 6. A miss: level 5. If the files cannot give the number: stop.
