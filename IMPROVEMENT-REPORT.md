@@ -5,8 +5,8 @@
 | Study | Anthropic Economic Index report: Learning curves |
 | Authors | Maxim Massenkoff, Eva Lyubich, Peter McCrory, Ruth Appel and Ryan Heller, 2026 (Anthropic, 24 March 2026) |
 | Version used | The web edition of 24 March 2026, https://www.anthropic.com/research/economic-index-march-2026-report, and its appendix |
-| Census score before | 4 of 7: code not published; the authors posted aggregated files of the conversations, which hold the share of use of the ten most common tasks, with no code that makes the results. Scored on a secondary output; the headline is at level 3 |
-| Census score after | 6 of 7: our code, run on the authors' posted files, gives the scored output as printed; mark "our code; the authors' processed data; a secondary output" |
+| Census score before | 3 of 6: code not published; the authors posted aggregated files of the conversations, which hold the share of use of the ten most common tasks, with no code that makes the results. Scored on a secondary output; the headline is at level 2 |
+| Census score after | 5 of 6: our code, run on the authors' posted files, gives the scored output as printed; mark "our code; the authors' processed data; a secondary output" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.26 dollars at API list prices: 1.68 for the searches, the code and its checks and 2.58 for the second check and this repository |
@@ -14,7 +14,7 @@
 The study is published by Anthropic, the maker of the model that carried out this improvement.
 
 ## 1. Summary
-The authors posted aggregated files of the conversations behind the report, but no code that makes its numbers. This repository adds short Python code that computes, from those files, the share of Claude.ai conversations held by the ten most common O*NET tasks. It gives 19.4 percent for February 2026 and 24.2 percent for November 2025, against the printed 19 and 24, so the scored output now runs from the authors' processed data (level 6). The headline of the report, on users who signed up six months or more before the sample, is not rebuilt: it needs records of sign-up dates, which are not public.
+The authors posted aggregated files of the conversations behind the report, but no code that makes its numbers. This repository adds short Python code that computes, from those files, the share of Claude.ai conversations held by the ten most common O*NET tasks. It gives 19.4 percent for February 2026 and 24.2 percent for November 2025, against the printed 19 and 24, so the scored output now runs from the authors' processed data (level 5). The headline of the report, on users who signed up six months or more before the sample, is not rebuilt: it needs records of sign-up dates, which are not public.
 
 ## 2. What the authors published
 - The report and its appendix. The report says that its data are available in the Hugging Face dataset Anthropic/EconomicIndex. No code is named.
@@ -37,8 +37,8 @@ The folder `out/` holds our results: the shares under each reading, the ten task
 - A second check by a new agent (29 December 2026) wrote its own reading from the report alone before any computation, then computed the shares with its own code: 19.441 and 24.247, the same as ours. The dot heights of Figure 1.1, measured on the image, are 19.44 (February 2026) and 24.25 (November 2025) for Claude.ai and 32.57 and 32.14 for the API, which the reading used reproduces and the two other readings do not. Planted errors in the code (special rows ranked, a base without the special rows, an ascending sort, country rows kept) were all caught.
 
 ## 5. What it does not do
-- It does not rebuild the headline: users who signed up six months or more before the sample have a 10 percent higher success rate in their conversations (Table 2.1, Figure 2.4). The posted files hold success rates but no sign-up dates, so this result stays at level 3.
-- It does not classify conversations. The task of each conversation was assigned by the authors with their own model on private conversations. The posted files are the authors' processed data, so this is a level 6 result, not 7.
+- It does not rebuild the headline: users who signed up six months or more before the sample have a 10 percent higher success rate in their conversations (Table 2.1, Figure 2.4). The posted files hold success rates but no sign-up dates, so this result stays at level 2.
+- It does not classify conversations. The task of each conversation was assigned by the authors with their own model on private conversations. The posted files are the authors' processed data, so this is a level 5 result, not 6.
 - It does not compute the earlier points of Figure 1.1 (August 2025 and before), nor the 28 percent the report gives for the API in August 2025: those files were not used.
 
 ## 6. Choices the paper does not state
