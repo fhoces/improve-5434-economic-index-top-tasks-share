@@ -6,7 +6,7 @@
 | Authors | Maxim Massenkoff, Eva Lyubich, Peter McCrory, Ruth Appel and Ryan Heller, 2026 (Anthropic, 24 March 2026) |
 | Version used | The web edition of 24 March 2026, https://www.anthropic.com/research/economic-index-march-2026-report, and its appendix |
 | Census score before | 3 of 6: code not published; the authors posted aggregated files of the conversations, which hold the share of use of the ten most common tasks, with no code that makes the results. Scored on a secondary output; the headline is at level 2 |
-| Census score after | 5 of 6: our code, run on the authors' posted files, gives the scored output as printed; mark "our code; the authors' processed data; a secondary output" |
+| Census score after | 3 of 6 since 31 December 2026: adding up ten shares that the authors posted is arithmetic on finished results, not a run on data; mark "our code; the authors' processed data; a secondary output". Before that date: 5 of 6: our code, run on the authors' posted files, gives the scored output as printed; mark "our code; the authors' processed data; a secondary output" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.26 dollars at API list prices: 1.68 for the searches, the code and its checks and 2.58 for the second check and this repository |
@@ -14,7 +14,7 @@
 The study is published by Anthropic, the maker of the model that carried out this improvement.
 
 ## 1. Summary
-The authors posted aggregated files of the conversations behind the report, but no code that makes its numbers. This repository adds short Python code that computes, from those files, the share of Claude.ai conversations held by the ten most common O*NET tasks. It gives 19.4 percent for February 2026 and 24.2 percent for November 2025, against the printed 19 and 24, so the scored output now runs from the authors' processed data (level 5). The headline of the report, on users who signed up six months or more before the sample, is not rebuilt: it needs records of sign-up dates, which are not public.
+The authors posted aggregated files of the conversations behind the report, but no code that makes its numbers. This repository adds short Python code that computes, from those files, the share of Claude.ai conversations held by the ten most common O*NET tasks. It gives 19.4 percent for February 2026 and 24.2 percent for November 2025, against the printed 19 and 24, so the scored output can now be computed from the authors' posted files (level 5 until 31 December 2026, level 3 since). The headline of the report, on users who signed up six months or more before the sample, is not rebuilt: it needs records of sign-up dates, which are not public.
 
 ## 2. What the authors published
 - The report and its appendix. The report says that its data are available in the Hugging Face dataset Anthropic/EconomicIndex. No code is named.
@@ -38,7 +38,7 @@ The folder `out/` holds our results: the shares under each reading, the ten task
 
 ## 5. What it does not do
 - It does not rebuild the headline: users who signed up six months or more before the sample have a 10 percent higher success rate in their conversations (Table 2.1, Figure 2.4). The posted files hold success rates but no sign-up dates, so this result stays at level 2.
-- It does not classify conversations. The task of each conversation was assigned by the authors with their own model on private conversations. The posted files are the authors' processed data, so this is a level 5 result, not 6.
+- It does not classify conversations. The task of each conversation was assigned by the authors with their own model on private conversations. The posted files hold shares that the authors had already computed, so this is a level 3 result (counted as level 5 until 31 December 2026).
 - It does not compute the earlier points of Figure 1.1 (August 2025 and before), nor the 28 percent the report gives for the API in August 2025: those files were not used.
 
 ## 6. Choices the paper does not state
@@ -68,3 +68,9 @@ The run takes a few seconds and less than 300 MB of memory.
 ## 9. Files
 - original/: none. The authors' files are not copied here.
 - improved/: `code/` (topshare.py, settings.py, run_all.py), `test/` (test_topshare.py on made-up files, check_targets.py with the printed numbers), `inputs/SOURCES.tsv`, `out/` (our shares, checks, choices; the run also writes the ten tasks of each period, `out/top10_*.tsv`, which are left out of this repository because their share column repeats ten values of the posted files), `log/frozen.txt` (the reading written down before the run).
+
+## Note of 31 December 2026: the level of the study
+
+Some levels of the census changed on this date, after a second assessment of its studies. Nothing in the code or the results of this repository changed. The level with this improvement went from 5 to 3, the level of the study as published: adding up ten shares that the authors posted is arithmetic on finished results, not a run on data. The improvement no longer raises the level. It adds code that anyone can run to get the two printed shares from the posted files. The two shares still match the printed 19 and 24. What the repository adds is the code itself: which rows of the posted files count as tasks, which base the shares have, and a check of the printed numbers. The working notes (`improved/log/` and `improved/wiki-section.md`) keep the levels of their date, on the scale of 1 to 7 used until 29 December 2026.
+
+31 December 2026: as published 3 of 6, unchanged; with this improvement 5 to 3 of 6.
